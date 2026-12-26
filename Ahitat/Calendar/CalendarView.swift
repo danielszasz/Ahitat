@@ -39,17 +39,10 @@ class CalendarView: CustomView {
     override func configureUI() {
         backgroundColor = .black16
 
-        leftButton.setImage(#imageLiteral(resourceName: "iconBackChevron.png"), for: .normal)
-        leftButton.titleLabel?.font = UIFont.systemFontLight.changeSizeIfIpad
-        leftButton.setTitleColor(.slateTwo, for: .normal)
-        leftButton.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 10)
+        leftButton.configure(image: #imageLiteral(resourceName: "iconBackChevron.png"), placement: .leading)
         leftButton.addTarget(self, action: #selector(goToPreviousMonth), for: .touchUpInside)
 
-        rightButton.setImage(#imageLiteral(resourceName: "iconForwardChevron.png"), for: .normal)
-        rightButton.titleLabel?.font = UIFont.systemFontLight.changeSizeIfIpad
-        rightButton.semanticContentAttribute = .forceRightToLeft
-        rightButton.setTitleColor(.slateTwo, for: .normal)
-        rightButton.imageEdgeInsets = UIEdgeInsets(top: 0, left: 10, bottom: 0, right: 0)
+        rightButton.configure(image: #imageLiteral(resourceName: "iconForwardChevron.png"), placement: .trailing)
         rightButton.addTarget(self, action: #selector(goToNextMonth), for: .touchUpInside)
 
         currentMonthLabel.textColor = UIColor.slate

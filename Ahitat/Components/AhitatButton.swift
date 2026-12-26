@@ -10,13 +10,18 @@ import UIKit
 
 class AhitatButton: UIButton {
 
-    override var intrinsicContentSize: CGSize {
-        let contentSize = super.intrinsicContentSize
-
-        let adjustedWidth = contentSize.width + imageEdgeInsets.left + imageEdgeInsets.right
-        let adjustedHeight = contentSize.height + imageEdgeInsets.top + imageEdgeInsets.bottom
-
-        return CGSize(width: adjustedWidth, height: adjustedHeight)
-
+    func configure(image: UIImage, placement: NSDirectionalRectEdge) {
+        var style = UIButton.Configuration.plain()
+        style.image = image
+        style.imagePlacement = placement
+        style.imagePadding = 10
+        style.contentInsets = .zero
+        style.baseForegroundColor = .slateTwo
+        style.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
+            var result = attributes
+            result.font = UIFont.systemFontLight.changeSizeIfIpad
+            return result
+        }
+        configuration = style
     }
 }

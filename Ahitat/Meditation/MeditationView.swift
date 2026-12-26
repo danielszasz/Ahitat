@@ -53,41 +53,34 @@ class MeditationView: CustomView {
 
         versesTextView.textContainerInset = .zero
 
-        // Configure favorite button with SF Symbols
-        favoriteButton.setImage(UIImage(systemName: "heart"), for: .normal)
-        favoriteButton.setImage(UIImage(systemName: "heart.fill"), for: .selected)
-        favoriteButton.setImage(UIImage(systemName: "heart.fill"), for: [.selected, .highlighted])
-        favoriteButton.tintColor = .greyblue50
-        favoriteButton.imageEdgeInsets = .zero
-        favoriteButton.contentEdgeInsets = .zero
-        favoriteButton.adjustsImageWhenHighlighted = false
-        favoriteButton.showsTouchWhenHighlighted = false
-        
-        // Configure play button with SF Symbols
-        playButton.setImage(UIImage(systemName: "play.circle.fill"), for: .normal)
-        playButton.setImage(UIImage(systemName: "pause.circle.fill"), for: .selected)
-        playButton.setImage(UIImage(systemName: "pause.circle.fill"), for: [.selected, .highlighted])
-        playButton.tintColor = .greyblue50
-        playButton.imageEdgeInsets = .zero
-        playButton.contentEdgeInsets = .zero
+        configureButton(favoriteButton, image: "heart", selectedImage: "heart.fill")
+        configureButton(playButton, image: "play.circle.fill", selectedImage: "pause.circle.fill")
         playButton.isExclusiveTouch = true
-        playButton.adjustsImageWhenHighlighted = false
-        playButton.showsTouchWhenHighlighted = false
         playButton.isHidden = true // Hidden by default until file check
 
-        // Configure share button with SF Symbols
-        shareButton.setImage(UIImage(systemName: "square.and.arrow.up"), for: .normal)
-        shareButton.tintColor = .greyblue50
-        shareButton.imageEdgeInsets = .zero
-        shareButton.contentEdgeInsets = .zero
+        configureButton(shareButton, image: "square.and.arrow.up")
         shareButton.addTarget(self, action: #selector(shareButtonPressed), for: .touchUpInside)
         shareButton.isExclusiveTouch = true
-        shareButton.adjustsImageWhenHighlighted = false
-        shareButton.showsTouchWhenHighlighted = false
-        
+
         setupProgressBorder()
     }
-    
+
+    private func configureButton(_ button: UIButton, image: String, selectedImage: String? = nil) {
+        var style = UIButton.Configuration.plain()
+        style.cornerStyle = .fixed
+        style.background.cornerRadius = 0
+        style.contentInsets = NSDirectionalEdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0)
+        style.baseForegroundColor = .greyblue50
+        style.image = UIImage(systemName: image)
+        button.configuration = style
+        button.automaticallyUpdatesConfiguration = false
+        if let selectedImage {
+            button.configurationUpdateHandler = { button in
+                button.configuration?.image = UIImage(systemName: button.isSelected ? selectedImage : image)
+            }
+        }
+    }
+
     private func setupProgressBorder() {
         // Remove existing layer if any
         progressLayer?.removeFromSuperlayer()

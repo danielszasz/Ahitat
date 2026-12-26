@@ -16,6 +16,7 @@ class AudioPlayerManager {
     
     private var player: AVPlayer?
     private var timeObserverToken: Any?
+    private var hasPublishedDuration = false
     private(set) var isPlaying: Bool = false
     
     var onPlaybackFinished: (() -> Void)?
@@ -32,7 +33,7 @@ class AudioPlayerManager {
         do {
             let audioSession = AVAudioSession.sharedInstance()
             try audioSession.setCategory(.playback, mode: .spokenAudio, options: [])
-            try audioSession.setActive(true)
+            // AVPlayer activates the session when playback starts.
         } catch {
             print("Failed to set up audio session: \(error)")
         }
@@ -75,11 +76,12 @@ class AudioPlayerManager {
         let interval = CMTime(seconds: 0.1, preferredTimescale: CMTimeScale(NSEC_PER_SEC))
         timeObserverToken = player?.addPeriodicTimeObserver(forInterval: interval, queue: .main) { [weak self] time in
             guard let self = self else { return }
-            self.updateNowPlayingInfo(title: title, artist: artist, isPlaying: true)
-            
-            // Calculate and report progress
+            // The player item reports an indefinite duration until the stream is ready.
             if let duration = self.player?.currentItem?.duration.seconds,
                duration.isFinite && duration > 0 {
+                if !self.hasPublishedDuration {
+                    self.updateNowPlayingInfo(title: title, artist: artist, isPlaying: self.isPlaying)
+                }
                 let currentTime = time.seconds
                 let progress = currentTime / duration
                 self.onProgressUpdate?(progress)
@@ -88,7 +90,7 @@ class AudioPlayerManager {
         
         player?.play()
         isPlaying = true
-        setupNowPlayingInfo(title: title, artist: artist)
+        updateNowPlayingInfo(title: title, artist: artist, isPlaying: true)
     }
     
     func pause() {
@@ -106,6 +108,7 @@ class AudioPlayerManager {
         
         player?.pause()
         player = nil
+        hasPublishedDuration = false
         isPlaying = false
         
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
@@ -143,26 +146,13 @@ class AudioPlayerManager {
     
     // MARK: - Now Playing Info
     
-    private func setupNowPlayingInfo(title: String, artist: String) {
-        var nowPlayingInfo = [String: Any]()
-        nowPlayingInfo[MPMediaItemPropertyTitle] = title
-        nowPlayingInfo[MPMediaItemPropertyArtist] = artist
-        
-        if let player = player,
-           let duration = player.currentItem?.asset.duration.seconds,
-           duration.isFinite {
-            nowPlayingInfo[MPMediaItemPropertyPlaybackDuration] = duration
-        }
-        
-        nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackRate] = 1.0
-        nowPlayingInfo[MPNowPlayingInfoPropertyElapsedPlaybackTime] = player?.currentTime().seconds ?? 0
-        
-        MPNowPlayingInfoCenter.default().nowPlayingInfo = nowPlayingInfo
-    }
-    
     private func updateNowPlayingInfo(title: String, artist: String, isPlaying: Bool) {
-        var nowPlayingInfo = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [String: Any]()
-        
+        var nowPlayingInfo = [String: Any]()
+        if let duration = player?.currentItem?.duration.seconds, duration.isFinite, duration > 0 {
+            nowPlayingInfo[MPMediaItemPropertyPlaybackDuration] = duration
+            hasPublishedDuration = true
+        }
+
         nowPlayingInfo[MPMediaItemPropertyTitle] = title
         nowPlayingInfo[MPMediaItemPropertyArtist] = artist
         nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackRate] = isPlaying ? 1.0 : 0.0

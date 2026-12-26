@@ -69,6 +69,7 @@
 		0F9F94512247CE24003F6E4C /* TextWithAttachmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9F94502247CE24003F6E4C /* TextWithAttachmentView.swift */; };
 		0F9F94532247CE2D003F6E4C /* TextWithAttachmentView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0F9F94522247CE2D003F6E4C /* TextWithAttachmentView.xib */; };
 		0F9F94552247D983003F6E4C /* ExpandableViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9F94542247D983003F6E4C /* ExpandableViewModel.swift */; };
+		637F68D330DFF22F0061A8BA /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637F68D230DFF22F0061A8BA /* SceneDelegate.swift */; };
 		734BD73B2F03C6B8004B6CE1 /* devotional2026.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = 734BD73A2F03C6B8004B6CE1 /* devotional2026.sqlite */; };
 		73725A732F1BEF1500C7190F /* AudioPlayerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73725A722F1BEF1500C7190F /* AudioPlayerManager.swift */; };
 		73869077296C379D00A2521D /* SideMenu in Frameworks */ = {isa = PBXBuildFile; productRef = 73869076296C379D00A2521D /* SideMenu */; };
@@ -162,6 +163,7 @@
 		0F9F94502247CE24003F6E4C /* TextWithAttachmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextWithAttachmentView.swift; sourceTree = "<group>"; };
 		0F9F94522247CE2D003F6E4C /* TextWithAttachmentView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TextWithAttachmentView.xib; sourceTree = "<group>"; };
 		0F9F94542247D983003F6E4C /* ExpandableViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpandableViewModel.swift; sourceTree = "<group>"; };
+		637F68D230DFF22F0061A8BA /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		734BD73A2F03C6B8004B6CE1 /* devotional2026.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = devotional2026.sqlite; sourceTree = "<group>"; };
 		73725A722F1BEF1500C7190F /* AudioPlayerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -280,6 +282,7 @@
 				0F3B5DD8214D0C2200B93F54 /* Extensions */,
 				0F3B5DDC214D0C8B00B93F54 /* Models */,
 				0F98684921DFBDE400BBB03F /* Favorites */,
+				637F68D230DFF22F0061A8BA /* SceneDelegate.swift */,
 			);
 			path = Ahitat;
 			sourceTree = "<group>";
@@ -588,6 +591,7 @@
 				0F3B5DD5214CFD7000B93F54 /* Ahitat + UINavigationController.swift in Sources */,
 				0F702BA52252A6CD00413964 /* ChoosingMeditationTexts.swift in Sources */,
 				0F9F94512247CE24003F6E4C /* TextWithAttachmentView.swift in Sources */,
+				637F68D330DFF22F0061A8BA /* SceneDelegate.swift in Sources */,
 				0F98684721DFBD9A00BBB03F /* FavoritesTableViewCell.swift in Sources */,
 				0F057E5A21D3A4CC002559F2 /* Ahitat + UIFont.swift in Sources */,
 				0F98684421DFBD8600BBB03F /* FavoritesTableViewController.swift in Sources */,
@@ -807,7 +811,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = WKC3H7A7ZG;
 				INFOPLIST_FILE = Ahitat/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -835,7 +839,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = WKC3H7A7ZG;
 				INFOPLIST_FILE = Ahitat/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

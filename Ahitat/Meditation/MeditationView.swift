@@ -38,6 +38,10 @@ class MeditationView: CustomView {
         
         dateLabel.textColor = .slateTwo
         dateLabel.font = UIFont.georgiaItalic.changeSizeIfIpad
+        dateLabel.numberOfLines = 1
+        dateLabel.adjustsFontSizeToFitWidth = true
+        dateLabel.minimumScaleFactor = 0.75
+        dateLabel.baselineAdjustment = .alignCenters
         
         titleTextView.textColor = .slateTwo
         titleTextView.font = UIFont.proDisplaySemibold.changeSizeIfIpad
@@ -66,7 +70,16 @@ class MeditationView: CustomView {
     }
 
     private func configureButton(_ button: UIButton, image: String, selectedImage: String? = nil) {
+        NSLayoutConstraint.activate([
+            button.widthAnchor.constraint(equalToConstant: 44),
+            button.heightAnchor.constraint(equalToConstant: 44)
+        ])
+
         var style = UIButton.Configuration.plain()
+        // The share symbol is taller than the heart and play symbols at equal point sizes.
+        style.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(
+            pointSize: button === shareButton ? 17 : 19, weight: .regular, scale: .medium
+        )
         style.cornerStyle = .fixed
         style.background.cornerRadius = 0
         style.contentInsets = NSDirectionalEdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0)

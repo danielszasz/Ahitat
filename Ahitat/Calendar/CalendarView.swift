@@ -36,6 +36,27 @@ class CalendarView: CustomView {
         }
     }
 
+    private var lastCalendarWidth: CGFloat = 0
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard let calendarCollectionView else { return }
+        view.layoutIfNeeded()
+        let width = calendarCollectionView.bounds.width
+        guard width > 0, width != lastCalendarWidth else { return }
+
+        lastCalendarWidth = width
+        calendarCollectionView.collectionViewLayout.invalidateLayout()
+        if let index = dates.firstIndex(where: { $0.isSameDay(with: selectedDate) }),
+           index < calendarCollectionView.numberOfItems(inSection: 0) {
+            calendarCollectionView.scrollToItem(
+                at: IndexPath(item: index, section: 0),
+                at: .centeredHorizontally,
+                animated: false
+            )
+        }
+    }
+
     override func configureUI() {
         backgroundColor = .black16
 
@@ -172,9 +193,10 @@ extension CalendarView: UICollectionViewDelegate {
 extension CalendarView: UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         let daysInARow: CGFloat = UIDevice.current.userInterfaceIdiom == .pad ? 13 : 7
-        let width = UIScreen.main.bounds.width/daysInARow
+        let width = collectionView.bounds.width / daysInARow
         let height: CGFloat = 68
         collectionViewHeightConstraint.constant = height
         return CGSize(width: width, height: height)
     }
 }
+

@@ -30,32 +30,29 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="roU-oG-Xag">
                     <rect key="frame" x="17" y="43" width="341" height="61"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="v7J-sH-lWs">
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" numberOfLines="0" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="v7J-sH-lWs">
                             <rect key="frame" x="15" y="7" width="311" height="21"/>
                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                             <nil key="textColor"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5jv-46-Gbx">
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" numberOfLines="0" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5jv-46-Gbx">
                             <rect key="frame" x="15" y="33" width="42" height="21"/>
                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                             <nil key="textColor"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3hk-Xo-21V">
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3hk-Xo-21V">
                             <rect key="frame" x="302" y="17" width="19" height="27"/>
-                            <state key="normal" image="iconShare"/>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="pLy-Bt-123">
                             <rect key="frame" x="113.5" y="-33.5" width="128" height="128"/>
-                            <state key="normal" image="play.circle"/>
                             <connections>
                                 <action selector="playPressed:" destination="-1" eventType="touchUpInside" id="pLy-Act-123"/>
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="V1N-yk-avw">
                             <rect key="frame" x="261.5" y="19.5" width="20.5" height="22"/>
-                            <state key="normal" image="heart" catalog="system"/>
                             <connections>
                                 <action selector="favoritePressed:" destination="-1" eventType="touchUpInside" id="Jth-nL-zfP"/>
                             </connections>
@@ -65,17 +62,17 @@
                     <constraints>
                         <constraint firstItem="5jv-46-Gbx" firstAttribute="leading" secondItem="v7J-sH-lWs" secondAttribute="leading" id="Ht8-zX-r8c"/>
                         <constraint firstItem="3hk-Xo-21V" firstAttribute="centerY" secondItem="roU-oG-Xag" secondAttribute="centerY" id="JoS-yi-mGS"/>
-                        <constraint firstAttribute="trailing" secondItem="3hk-Xo-21V" secondAttribute="trailing" constant="20" id="S6d-D2-lNW"/>
+                        <constraint firstAttribute="trailing" secondItem="3hk-Xo-21V" secondAttribute="trailing" constant="8" id="S6d-D2-lNW"/>
                         <constraint firstItem="5jv-46-Gbx" firstAttribute="top" secondItem="v7J-sH-lWs" secondAttribute="bottom" constant="5" id="U72-Th-rP4"/>
                         <constraint firstItem="V1N-yk-avw" firstAttribute="centerY" secondItem="roU-oG-Xag" secondAttribute="centerY" id="Vsj-kz-qfY"/>
-                        <constraint firstAttribute="trailing" secondItem="v7J-sH-lWs" secondAttribute="trailing" constant="15" id="WjG-2i-vhn"/>
+                        <constraint firstItem="pLy-Bt-123" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="v7J-sH-lWs" secondAttribute="trailing" constant="4" id="WjG-2i-vhn"/>
                         <constraint firstItem="v7J-sH-lWs" firstAttribute="top" secondItem="roU-oG-Xag" secondAttribute="top" constant="7" id="anh-V4-YUN"/>
-                        <constraint firstItem="V1N-yk-avw" firstAttribute="leading" secondItem="pLy-Bt-123" secondAttribute="trailing" constant="20" id="dvR-OD-0Xw"/>
+                        <constraint firstItem="V1N-yk-avw" firstAttribute="leading" secondItem="pLy-Bt-123" secondAttribute="trailing" constant="0" id="dvR-OD-0Xw"/>
                         <constraint firstAttribute="bottom" secondItem="5jv-46-Gbx" secondAttribute="bottom" constant="7" id="lb8-E5-Lan"/>
                         <constraint firstItem="v7J-sH-lWs" firstAttribute="leading" secondItem="roU-oG-Xag" secondAttribute="leading" constant="15" id="oaw-co-3Dw"/>
                         <constraint firstItem="pLy-Bt-123" firstAttribute="centerY" secondItem="roU-oG-Xag" secondAttribute="centerY" id="pLy-CtrY-123"/>
-                        <constraint firstItem="3hk-Xo-21V" firstAttribute="leading" secondItem="V1N-yk-avw" secondAttribute="trailing" constant="20" id="pLy-Ld-123"/>
-                        <constraint firstItem="pLy-Bt-123" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5jv-46-Gbx" secondAttribute="trailing" constant="10" id="xmg-5Q-KjV"/>
+                        <constraint firstItem="3hk-Xo-21V" firstAttribute="leading" secondItem="V1N-yk-avw" secondAttribute="trailing" constant="0" id="pLy-Ld-123"/>
+                        <constraint firstItem="pLy-Bt-123" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5jv-46-Gbx" secondAttribute="trailing" constant="4" id="xmg-5Q-KjV"/>
                     </constraints>
                 </view>
                 <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" editable="NO" text="Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incidid" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="IOe-3y-LOx">
@@ -127,8 +124,5 @@
         </view>
     </objects>
     <resources>
-        <image name="heart" catalog="system" width="128" height="107"/>
-        <image name="iconShare" width="19" height="27.5"/>
-        <image name="play.circle" width="128" height="128"/>
     </resources>
 </document>

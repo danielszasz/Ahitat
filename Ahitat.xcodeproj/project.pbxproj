@@ -70,7 +70,7 @@
 		0F9F94532247CE2D003F6E4C /* TextWithAttachmentView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0F9F94522247CE2D003F6E4C /* TextWithAttachmentView.xib */; };
 		0F9F94552247D983003F6E4C /* ExpandableViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9F94542247D983003F6E4C /* ExpandableViewModel.swift */; };
 		637F68D330DFF22F0061A8BA /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637F68D230DFF22F0061A8BA /* SceneDelegate.swift */; };
-		734BD73B2F03C6B8004B6CE1 /* devotional2026.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = 734BD73A2F03C6B8004B6CE1 /* devotional2026.sqlite */; };
+		637F68D530E164430061A8BA /* devotional2027_v2.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = 637F68D430E164430061A8BA /* devotional2027_v2.sqlite */; };
 		73725A732F1BEF1500C7190F /* AudioPlayerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73725A722F1BEF1500C7190F /* AudioPlayerManager.swift */; };
 		73869077296C379D00A2521D /* SideMenu in Frameworks */ = {isa = PBXBuildFile; productRef = 73869076296C379D00A2521D /* SideMenu */; };
 		7386907A296C37F400A2521D /* SQLite in Frameworks */ = {isa = PBXBuildFile; productRef = 73869079296C37F400A2521D /* SQLite */; };
@@ -164,7 +164,7 @@
 		0F9F94522247CE2D003F6E4C /* TextWithAttachmentView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TextWithAttachmentView.xib; sourceTree = "<group>"; };
 		0F9F94542247D983003F6E4C /* ExpandableViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpandableViewModel.swift; sourceTree = "<group>"; };
 		637F68D230DFF22F0061A8BA /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		734BD73A2F03C6B8004B6CE1 /* devotional2026.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = devotional2026.sqlite; sourceTree = "<group>"; };
+		637F68D430E164430061A8BA /* devotional2027_v2.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = devotional2027_v2.sqlite; sourceTree = "<group>"; };
 		73725A722F1BEF1500C7190F /* AudioPlayerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -324,10 +324,10 @@
 		0F3B5DD9214D0C2C00B93F54 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				734BD73A2F03C6B8004B6CE1 /* devotional2026.sqlite */,
 				0F30FE8921D7881800FE6481 /* SF-Pro-Display-SemiboldItalic.otf */,
 				0F30FE8C21D7887600FE6481 /* SF-Pro-Display-Regular.otf */,
 				0F30FE8B21D7887600FE6481 /* SF-Pro-Display-Semibold.otf */,
+				637F68D430E164430061A8BA /* devotional2027_v2.sqlite */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -507,12 +507,12 @@
 				0F9F944D2246CE32003F6E4C /* ExpandableView.xib in Resources */,
 				0F057E5421D3A239002559F2 /* Localizable.strings in Resources */,
 				0F3B5DCF214C4F6C00B93F54 /* MainViewController.xib in Resources */,
+				637F68D530E164430061A8BA /* devotional2027_v2.sqlite in Resources */,
 				0F3B5DA4214C435600B93F54 /* Assets.xcassets in Resources */,
 				0F8BC5D62261D076007C54AE /* WeMadeThisView.xib in Resources */,
 				0F3B5DD3214C521E00B93F54 /* MenuViewController.xib in Resources */,
 				0F30FEA121D97BD200FE6481 /* MenuTableViewCell.xib in Resources */,
 				0F30FE8D21D7887600FE6481 /* SF-Pro-Display-Semibold.otf in Resources */,
-				734BD73B2F03C6B8004B6CE1 /* devotional2026.sqlite in Resources */,
 				0F30FE9521D825DD00FE6481 /* BibliaoraView.xib in Resources */,
 				0F30FE8E21D7887600FE6481 /* SF-Pro-Display-Regular.otf in Resources */,
 				0F98684821DFBD9A00BBB03F /* FavoritesTableViewCell.xib in Resources */,
@@ -537,7 +537,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
 
 /* Begin PBXSourcesBuildPhase section */
 		0F3B5D95214C435500B93F54 /* Sources */ = {
@@ -679,11 +678,11 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -743,9 +742,9 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
-				DEAD_CODE_STRIPPING = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -780,7 +779,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.10;
+				MARKETING_VERSION = 1.20;
 				PRODUCT_BUNDLE_IDENTIFIER = com.danielszasz.Ahitat;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -808,7 +807,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.10;
+				MARKETING_VERSION = 1.20;
 				PRODUCT_BUNDLE_IDENTIFIER = com.danielszasz.Ahitat;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

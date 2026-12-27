@@ -67,6 +67,19 @@ class MainViewController: UIViewController {
     }
 
     private func configureNavigationBar() {
+        // Extend the header through any extra top inset reserved by the system.
+        let header = UIView()
+        header.backgroundColor = .black
+        header.isUserInteractionEnabled = false
+        header.translatesAutoresizingMaskIntoConstraints = false
+        view.insertSubview(header, at: 0)
+        NSLayoutConstraint.activate([
+            header.topAnchor.constraint(equalTo: view.topAnchor),
+            header.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            header.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            header.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+        ])
+
         self.navigationController?.navigationBar.setBackgroundImage(#imageLiteral(resourceName: "bgHeader"), for: .topAttached, barMetrics: .default)
         self.navigationController?.navigationBar.tintColor = .white
         self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: UIColor.white]

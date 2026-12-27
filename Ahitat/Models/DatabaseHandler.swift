@@ -11,7 +11,7 @@ import Foundation
 
 final class DatabaseHandler {
     private var database: Connection? {
-        let path = Bundle.main.path(forResource: "devotional2026", ofType: "sqlite") ?? ""
+        let path = Bundle.main.path(forResource: "devotional2027_v2", ofType: "sqlite") ?? ""
         return try? Connection(path, readonly: true)
     }
 

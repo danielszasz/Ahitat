@@ -75,6 +75,7 @@ class CalendarView: CustomView {
 
         configureToday()
 
+        calendarCollectionView.isPrefetchingEnabled = false
         calendarCollectionView.dataSource = self
         calendarCollectionView.delegate = self
 
